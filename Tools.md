@@ -5,6 +5,9 @@
 OSSなら、機能性、パフォーマンス、情報量などTravis CI総合的にが使いやすそう
 - [人気CIツール比較まとめ【2015年12月版】](http://qiita.com/hiro_koba/items/282e3b2e534f4bc22d64)
 
+#### [Sputnik](https://sputnik.ci/)
+TravisCI、CircleCIと連携してCheckStyleとかFindBugsのチェックを自動でやってくれる
+
 ## Tasks
 タスク管理やカンバンなど
 - [GitHub issue管理サービスの比較](http://qiita.com/androhi/items/4badefa6e6867a853791)
