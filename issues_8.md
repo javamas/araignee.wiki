@@ -23,8 +23,7 @@ Slackにバッチコントロール用Botを新規追加
 ### Interface
 |Slack Command|Response|
 |:--|:--|
-|`@{BOT_NAME} araignee fire {PAGE_ID}`|`Success`/`Error:{DETAIL}`|
-\* 現時点で{PAGE_ID}は1で固定
+|`@{BOT_NAME} araignee fire {PAGE_URL}`|`Success`/`Error:{DETAIL}`|
 
 ### Test Case
 |No|Test|Condition|Result|
@@ -41,13 +40,13 @@ Slackにバッチコントロール用Botを新規追加
 
 ### Interface
 - exchange type: `fanout`(Publish/Subscribe Model)
-- exchange: `page`
+- exchange: `pages`
 - message format: JSON
 - message example:
 ```javascript
 {
-    "id": {PAGE_ID},
-    "status": {PAGE_STATUS}
+    "url": {PAGE_URL},
+    "event": {PAGE_EVENT}
 }
 ```
 
@@ -55,15 +54,16 @@ Slackにバッチコントロール用Botを新規追加
 
 |Name|Summary|Detail|Comment|
 |:--|:--|:--|:--|
-|PAGE_ID|ページ一意識別子|UUID|現時点では1で固定|
-|PAGE_STATUS|メッセージ区分|`new` / `update` / `delete`|現時点では`update`で固定|
+|PAGE_URL|ページURL|*1|-|
+|PAGE_EVENT|ページイベント区分|`new` / `update` / `delete`|現時点では`update`で固定|
 
+\*1: `https?://[\w/:%#\$&\?\(\)~\.=\+\-]+`
 
 ## araignee
 araigneeを常駐型プロセスにし、メッセージの監視を行う。
 
 ### Test Case
-|No|ConditionTest||Result|
+|No|Condition|Test|Result|
 |:--|:--|:--|:--|
 |1|MQサーバ正常に可動している|araigneeを起動|正常に起動し監視状態に移行すること|
 |2|MQサーバ正常に可動していない|araigneeを起動|araigneeがエラー終了すること|
