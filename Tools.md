@@ -22,6 +22,7 @@ TravisCI、CircleCIと連携してCheckStyleとかFindBugsのチェックを自�
 Waffleより高機能なタスク管理
 - [ZenHub2.0について](http://qiita.com/GeckoTang/items/1402c48181c4663e68c5)
 - [ZenHub を使って Kanban 方式をプロジェクトに取り入れる](http://qiita.com/yoheimuta/items/ddf4b278f3db79ce2a8f)
+- [GitHubに革命が起きる？ZenHubに追加された新機能"エピック"とは](http://qiita.com/nafu/items/c8cc09f9a128dfef86ed)
 
 ## Other
 使うかどうかは別として興味があったもの

@@ -1,0 +1,70 @@
+# Issue
+- [#8 システムが、運用者のコストを抑えるために、設定をもとに自動でバッチを実行できる](https://github.com/javamas/araignee/issues/8)
+
+# ユースケース
+- バッチ実行を依頼する
+  1. ユーザはバッチ実行依頼をBotにする
+  1. Botはメッセージをメッセージキューに送信する
+  1. Botはメッセージ送信結果をユーザに通知する
+
+- バッチを実行する
+  1. araigneeはキューにメッセージが届くのを監視する
+  1. araigneeはメッセージを取得し起動する
+
+# Bot
+新規にバッチコントロール用のBotを追加
+
+|Category|Tools||
+|:--|:--|:--|
+|Bot|Microsoft Bot Framework|Botを構築するためのフレームワーク(Node.js)|
+|Server|[IBM Bluemix](https://console.ng.bluemix.net/)|24時間無料可動可能なPaaS|
+||自作|もしも使えれば|
+
+### Interface
+|Slack Command|Response|
+|:--|:--|
+|`@{BOT_NAME} araignee fire {PAGE_ID}`|`Success`/`Error:{DETAIL}`|
+\* 現時点で{PAGE_ID}は1で固定
+
+### Test Case
+|No|Test|Condition|Result|
+|:--|:--|:--|:--|
+|1|slack command|MQが正常に可動している|Successが通知されること|
+|2|slack command|MQが正常に可動していない|Errorが通知されること|
+|3|slack command|Botが正常に可動していない|コマンドに対する応答がないこと|
+|3|slack command(指定外のフォーマット)|Botが正常に可動していること|`(；｀・_・´)??`と応答すること|
+
+## Message Queue
+[メッセージキューについて](https://gist.github.com/disc99/e46b0a76cd3285f9142776a15ce578bf)
+#### 環境
+- [CloudAMQP](https://www.cloudamqp.com/)
+
+### Interface
+- Exchange type: `fanout`(Publish/Subscribe Model)
+- exchange: `page`
+- message format: JSON
+- message example:
+```javascript
+{
+    "id": {PAGE_ID},
+    "status": {PAGE_STATUS}
+}
+```
+
+- message detail
+
+|Name|Summary|Detail|Comment|
+|:--|:--|:--|:--|
+|PAGE_ID|ページ一意識別子|UUID|現時点では1で固定|
+|PAGE_STATUS|メッセージ区分|`new` / `update` / `delete`|現時点では`update`で固定|
+
+
+# araignee
+araigneeを常駐型プロセスにし、メッセージの監視を行う。
+
+### Test Case
+|No|ConditionTest||Result|
+|:--|:--|:--|:--|
+|1|MQサーバ正常に可動している|araigneeを起動|正常に起動し監視状態に移行すること|
+|2|MQサーバ正常に可動していない|araigneeを起動|araigneeがエラー終了すること|
+|3|araigneeがMQサーバの監視を開始している|メッセージ受信|araignee処理が開始されること|
