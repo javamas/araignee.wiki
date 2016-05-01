@@ -16,7 +16,7 @@
 
 |Category|Tools||
 |:--|:--|:--|
-|Bot|Microsoft Bot Framework|Botを構築するためのフレームワーク(Node.js)|
+|Bot|Slack Botkit|Slack製Bot Framework(Node.js)|
 |Server|[IBM Bluemix](https://console.ng.bluemix.net/)|24時間無料可動可能なPaaS|
 ||自作|もしも使えれば|
 
