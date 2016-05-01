@@ -1,7 +1,7 @@
-# Issue
+## Issue
 - [#8 システムが、運用者のコストを抑えるために、設定をもとに自動でバッチを実行できる](https://github.com/javamas/araignee/issues/8)
 
-# ユースケース
+## ユースケース
 - バッチ実行を依頼する
   1. ユーザはバッチ実行依頼をBotにする
   1. Botはメッセージをメッセージキューに送信する
@@ -11,7 +11,7 @@
   1. araigneeはキューにメッセージが届くのを監視する
   1. araigneeはメッセージを取得し起動する
 
-# Bot
+## Bot
 新規にバッチコントロール用のBotを追加
 
 |Category|Tools||
@@ -40,7 +40,7 @@
 - [CloudAMQP](https://www.cloudamqp.com/)
 
 ### Interface
-- Exchange type: `fanout`(Publish/Subscribe Model)
+- exchange type: `fanout`(Publish/Subscribe Model)
 - exchange: `page`
 - message format: JSON
 - message example:
@@ -59,7 +59,7 @@
 |PAGE_STATUS|メッセージ区分|`new` / `update` / `delete`|現時点では`update`で固定|
 
 
-# araignee
+## araignee
 araigneeを常駐型プロセスにし、メッセージの監視を行う。
 
 ### Test Case
