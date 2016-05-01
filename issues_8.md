@@ -12,7 +12,7 @@
   1. araigneeはメッセージを取得し起動する
 
 ## Bot
-新規にバッチコントロール用のBotを追加
+Slackにバッチコントロール用Botを新規追加
 
 |Category|Tools||
 |:--|:--|:--|
@@ -29,10 +29,10 @@
 ### Test Case
 |No|Test|Condition|Result|
 |:--|:--|:--|:--|
-|1|slack command|MQが正常に可動している|Successが通知されること|
-|2|slack command|MQが正常に可動していない|Errorが通知されること|
-|3|slack command|Botが正常に可動していない|コマンドに対する応答がないこと|
-|3|slack command(指定外のフォーマット)|Botが正常に可動していること|`(；｀・_・´)??`と応答すること|
+|1|slack command|Botが正常に可動していない|コマンドに対する応答がないこと|
+|2|slack command(指定外のフォーマット)|Botが正常に可動していること|`(；｀・_・´)??`と応答すること|
+|3|slack command|Bot,MQが正常に可動している|Successが通知されること|
+|4|slack command|Botが正常に可動,MQが正常に可動していない|Errorが通知されること|
 
 ## Message Queue
 [メッセージキューについて](https://gist.github.com/disc99/e46b0a76cd3285f9142776a15ce578bf)
