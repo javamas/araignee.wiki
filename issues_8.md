@@ -57,7 +57,7 @@ Slackにバッチコントロール用Botを新規追加
 |PAGE_URL|ページURL|*1|-|
 |PAGE_EVENT|ページイベント区分|`new` / `update` / `delete`|現時点では`update`で固定|
 
-\*1: `https?://[\w/:%#\$&\?\(\)~\.=\+\-]+`
+\*1: `https?:\/\/.+$`
 
 ## araignee
 araigneeを常駐型プロセスにし、メッセージの監視を行う。
