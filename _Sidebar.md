@@ -5,5 +5,6 @@
   * [Loader](https://github.com/javamas/araignee/wiki/Loader)
   * [Transformer](https://github.com/javamas/araignee/wiki/Transformer)
   * [issues_8](https://github.com/javamas/araignee/wiki/issues_8)
+* [Technical Notes](https://github.com/javamas/araignee/wiki/Technical-Notes)
 * [Tools](https://github.com/javamas/araignee/wiki/Tools)
   * [About ZenHub](https://github.com/javamas/araignee/wiki/About-ZenHub)
