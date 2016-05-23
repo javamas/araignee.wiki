@@ -11,6 +11,9 @@ version: 8
 [Gradle](http://gradle.org/)  
 version: 2.13
 
+[Flyway](https://flywaydb.org/)
+version: 4.0.1
+
 ### DB server
 #### OS
 CentOS  
