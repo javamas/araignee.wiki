@@ -19,6 +19,7 @@ object | type | field
 支給額 | Map\<String, String> | 支給額項目名称, 金額
 
 ## Flow
+1. 起動クラスより実行
 1. MQに接続
 1. チャンネルの作成
 1. キューの宣言
@@ -42,3 +43,6 @@ ex.)
 in | selector | out
 --- | --- | ---
 line 228~225 | div.section01 > span{受給資格} + div.pageArticleMain01 li* | 受給資格のリスト
+line 281~225 | div.section01 > span{所得制限} + tbody th + tbody td* | 所得制限のマップ
+line 361~426 | div.h3_basic02 > span{控除額一覧} + tbody th{控除内容} + tbody td{控除額}* | 控除のマップ
+line 437~225 | div.section01 > span{支給額} + div.pageArticleMain01 li* | 支給額のマップ
