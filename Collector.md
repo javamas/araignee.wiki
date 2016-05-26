@@ -14,6 +14,9 @@ Port | 80
 object | type | field
 --- | --- | ---
 受給資格 | List\<String> | 資格1, 資格2
+所得制限 | Map\<String, String> | 所得制限項目名称, 金額
+控除 | Map\<String, String> | 控除名称, 控除額
+支給額 | Map\<String, String> | 支給額項目名称, 金額
 
 ## Flow
 1. http接続をオープン
